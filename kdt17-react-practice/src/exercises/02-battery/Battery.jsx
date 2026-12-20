@@ -5,7 +5,8 @@ function Battery() {
   const chargeClick = useRef(0);
   const last = useRef(40);
   const [batteryLevel, setBatteryLevel] = useState(40);
-  const [batteryPrevious, setBatteryPrevious] = useState(null);
+  const [lastUsage, setLastUsage] = useState(null);
+  const [lastCharge, setLastCharge] = useState(null);
   const [historyOccult, setHistoryOccult] = useState(true);
   const [fluctuate, setFluctuate] = useState(null);
   // 이벤트 핸들러 작성
@@ -13,7 +14,7 @@ function Battery() {
     const before = last.current;
     const next = before + 10;
     last.current = next;
-    setBatteryPrevious(before);
+    setLastCharge(before);
     setBatteryLevel(next);
     setFluctuate(true);
     chargeClick.current += 1;
@@ -23,7 +24,7 @@ function Battery() {
     const before = last.current;
     const next = before - 10;
     last.current = next;
-    setBatteryPrevious(before);
+    setLastUsage(before);
     setBatteryLevel(next);
     setFluctuate(false);
   }
@@ -32,7 +33,8 @@ function Battery() {
     setBatteryLevel(40);
     last.current = 40;
     chargeClick.current = 0;
-    setBatteryPrevious(null);
+    setLastUsage(null);
+    setLastCharge(null);
     setFluctuate(null);
   }
 
@@ -192,15 +194,15 @@ function Battery() {
         <div className={`battery-history ${historyOccult ? "occult" : ""}`}>
           <p>{`누적 충전 ${chargeClick.current}회`}</p>
           <p>
-            {batteryPrevious !== null
-              ? `마지막 충전 잔량 ${batteryPrevious}%`
+            {lastCharge !== null
+              ? `마지막 충전 잔량 ${lastCharge}%`
               : "충전 직전 기록이 없습니다."}
           </p>
           {fluctuate !== null && (
             <p>
               {fluctuate
-                ? `충전 ${batteryPrevious}%에서 ${batteryLevel}%로 증가`
-                : `사용 ${batteryPrevious}%에서 ${batteryLevel}%로 감소`}
+                ? `충전 ${lastCharge}%에서 ${batteryLevel}%로 증가`
+                : `사용 ${lastUsage}%에서 ${batteryLevel}%로 감소`}
             </p>
           )}
         </div>
